@@ -28,7 +28,6 @@
  *
  * TODO:
  *  - fine tune axes (especially trigger axes)
- *  - fix "analog" buttons (reported as digital now)
  *  - get rumble working
  *  - need USB IDs for other dance pads
  *
@@ -950,6 +949,16 @@ static void xpad_process_packet(struct usb_xpad *xpad, u16 cmd, unsigned char *d
 	/* "analog" buttons black, white */
 	input_report_key(dev, BTN_C, data[8]);
 	input_report_key(dev, BTN_Z, data[9]);
+
+	/* Also report A, B, X, and Y as analog inputs */
+	input_report_abs(dev, ABS_A, data[4]);
+	input_report_abs(dev, ABS_B, data[5]);
+	input_report_abs(dev, ABS_X, data[6]);
+	input_report_abs(dev, ABS_Y, data[7]);
+
+	/* Also report black and white as analog inputs */
+	input_report_abs(dev, ABS_C, data[8]);
+	input_report_abs(dev, ABS_Z, data[9]);
 
 
 	input_sync(dev);
