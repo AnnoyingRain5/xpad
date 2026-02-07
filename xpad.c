@@ -448,6 +448,7 @@ static const signed short xpad_common_btn[] = {
 /* original xbox controllers only */
 static const signed short xpad_btn[] = {
 	BTN_C, BTN_Z,		/* "analog" buttons */
+	ABS_A_BTN, ABS_B_BTN, ABS_X_BTN, ABS_Y_BTN, ABS_WHITE_BTN, ABS_BLACK_BTN ABS_C_BTN, ABS_Z_BTN, /* analog versions of the face buttons*/
 	-1			/* terminating entry */
 };
 
@@ -951,14 +952,14 @@ static void xpad_process_packet(struct usb_xpad *xpad, u16 cmd, unsigned char *d
 	input_report_key(dev, BTN_Z, data[9]);
 
 	/* Also report A, B, X, and Y as analog inputs */
-	input_report_abs(dev, ABS_A, data[4]);
-	input_report_abs(dev, ABS_B, data[5]);
-	input_report_abs(dev, ABS_X, data[6]);
-	input_report_abs(dev, ABS_Y, data[7]);
+	input_report_abs(dev, ABS_A_BTN, data[4]);
+	input_report_abs(dev, ABS_B_BTN, data[5]);
+	input_report_abs(dev, ABS_X_BTN, data[6]);
+	input_report_abs(dev, ABS_Y_BTN, data[7]);
 
 	/* Also report black and white as analog inputs */
-	input_report_abs(dev, ABS_C, data[8]);
-	input_report_abs(dev, ABS_Z, data[9]);
+	input_report_abs(dev, ABS_C_BTN, data[8]);
+	input_report_abs(dev, ABS_Z_BTN, data[9]);
 
 
 	input_sync(dev);
